@@ -1,9 +1,19 @@
 /* ---------- Eventos ---------- */
 function show(t){
   ui.tab=t; ui.confirm=null;
-  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  if(t==='calc')renderCalc();else if(t==='lista')renderLista();else renderConfig();
+  document.querySelectorAll('nav button').forEach(x=>{
+    const activo=x.dataset.v===t||(x.dataset.v==='mas'&&['calc','lista','config'].includes(t));
+    if(activo)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+  });
+  $('.foot').hidden=!!PANTALLAS[t]||t==='mas';
+  let listo;
+  if(PANTALLAS[t])listo=renderProtegida();else if(t==='calc')renderCalc();else if(t==='lista')renderLista();else if(t==='mas')renderMas();else renderConfig();
   window.scrollTo(0,0);
+  return listo;
+}
+// Solo en celular: lo que no entra en la barra de abajo.
+function renderMas(){
+  $('#app').innerHTML=`<div class="card angosta menu-mas"><h2>Más</h2>${[...document.querySelectorAll('nav .extra')].map(b=>`<button type="button" class="btn ghost full" data-act="tab" data-v="${b.dataset.v}">${b.textContent.trim()}</button>`).join('')}</div>`;
 }
 function twoTap(btn,label,fn){
   if(ui.confirm===btn.dataset.act){ui.confirm=null;fn();return}
@@ -84,6 +94,12 @@ document.addEventListener('input',e=>{
     out.innerHTML=`Cada viaje te cuesta ${money(gasto,0)}, que es <b>${pc(ui.asist,2)}</b> de lo que comprás.`;btn.hidden=false;
   }
 });
-function updateHeader(){const n=(cfg.nombre||'Mi negocio').trim()||'Mi negocio';$('#brandName').textContent=n;document.title=n+' · Calculadora de precios'}
+function updateHeader(){const g=(cfg.nombre||'').trim(), n=g&&g!=='Mi negocio'?g:'Kiosco Gloria';$('#brandName').textContent=n;document.title=n+' · Sistema de negocio'}
+for(const [modulo,tab] of [['ventasDiarias','ventas'],['inventario','stock'],['dashboard','panel'],['calculadora','calc']])
+  if(!FEATURES[modulo]){
+    const b=$(`nav [data-v="${tab}"]`), g=b.previousElementSibling;
+    if(g?.classList.contains('grupo')&&tab!=='calc') g.remove();
+    b.remove();
+  }
 updateHeader();
-show('calc');
+show('inicio');

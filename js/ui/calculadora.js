@@ -10,7 +10,7 @@ function renderCalc(){
         <button type="button" data-act="iva" data-v="1" aria-pressed="${i.incluyeIva}">Sí, ya incluye IVA</button>
         <button type="button" data-act="iva" data-v="0" aria-pressed="${!i.incluyeIva}">No, se suma aparte</button>
       </div>`;
-  const aviso=cfg.cond==='ns'?`<div class="note">Todavía no indicaste tu condición ante ARCA. Mientras tanto se calcula como Monotributista.<br><button class="btn ghost small" type="button" data-act="tab" data-v="config">Indicarla en Configuración</button></div>`:'';
+  const aviso=cfg.cond==='ns'?`<div class="note">Todavía no indicaste tu condición ante ARCA. Mientras tanto se calcula como Monotributista.<br><button class="btn ghost small" type="button" data-act="tab" data-v="config">Indicarla en Ajustes</button></div>`:'';
   const gl=cfg.margenTipo==='recargo'?'Ganancia que querés sobre el costo (%)':'Margen que querés sobre el precio sin IVA (%)';
   const costoLbl=peso?(i.base==='pieza'?'Pagás la pieza':'Te cuesta el '+uL):'Te cuesta';
   $('#app').innerHTML=`${aviso}

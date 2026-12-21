@@ -1,0 +1,24 @@
+/* Inicio. En celular: indicadores, pendientes y accesos. En pantalla ancha: buscador arriba. */
+.inicio .arriba{display:none}
+.saludo h2{font-size:1.5rem;color:var(--deep);margin:0}
+.saludo{margin-bottom:12px}
+.indicadores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.kpi{display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.kpi span,.kpi small{font-size:.72rem;color:var(--muted);line-height:1.25}
+.kpi b{font-size:clamp(1rem,5vw,1.5rem);color:var(--deep);font-variant-numeric:tabular-nums}
+.kpi.aviso{background:var(--warn-soft);border-color:#e3bd78}
+.atender{padding-bottom:6px}
+.atender ul{list-style:none;margin:0;padding:0}
+.atender li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);min-height:60px}
+.atender li span{min-width:0;overflow-wrap:anywhere}
+.atender li small{display:block;color:var(--muted);font-size:.8rem}
+.atender li .btn{flex:none;border-color:var(--btn);color:var(--deep);border-radius:12px}
+.accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.accesos .opt{background:var(--surface);border:1px solid var(--line);color:var(--deep);font-weight:700}
+@media (min-width:860px){
+  .inicio .arriba{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+  .buscador{flex:1;min-width:0}
+  .accesos{display:none}
+  .kpi{padding:14px 16px}
+  .menu-mas{display:none}
+}

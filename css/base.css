@@ -1,13 +1,11 @@
-/* Estilo Bento: bloques redondeados, precio en panel negro con lima, ganancia en violeta. */
+/* Tema claro. En celular la navegación va abajo; en pantalla ancha, a la izquierda. */
 :root{
-  --bg:#eceae4; --surface:#ffffff; --surface2:#f2f1ed; --ink:#111111; --muted:#55524c; --line:#e4e2dc; --field:#c9c6be;
-  --accent:#5b3df5; --hero:#111111; --lime:#d6ff3f; --btn:#111111; --btn-ink:#ffffff;
-  --good:#12794a; --warn:#8a5200; --warn-soft:#fff1c8; --bad:#b3261e;
-  --font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --bg:#fafafa; --surface:#ffffff; --surface2:#e8eef6; --ink:#14243a; --muted:#526174; --line:#d5e0ec; --field:#b8c8da;
+  --accent:#0b3a63; --soft:#dbe7f5; --deep:#0b3a63; --btn:#0b3a63; --btn-ink:#ffffff;
+  --good:#0f7a4d; --warn:#7d4b00; --warn-soft:#fff3d1; --bad:#b3261e;
+  --font:Roboto,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121210; --surface:#1f1f1c; --surface2:#2a2a26; --ink:#f5f4ef; --muted:#b4b1a8; --line:#34342f; --field:#55544d; --accent:#8d77ff; --hero:#000000; --btn:#f5f4ef; --btn-ink:#111111; --good:#5fd39a; --warn:#f0b34a; --warn-soft:#3a2d12; --bad:#ff8a80; color-scheme:dark;}}
-:root[data-theme="dark"]{--bg:#121210; --surface:#1f1f1c; --surface2:#2a2a26; --ink:#f5f4ef; --muted:#b4b1a8; --line:#34342f; --field:#55544d; --accent:#8d77ff; --hero:#000000; --btn:#f5f4ef; --btn-ink:#111111; --good:#5fd39a; --warn:#f0b34a; --warn-soft:#3a2d12; --bad:#ff8a80; color-scheme:dark;}
 *{box-sizing:border-box}
 html{font-size:17px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45;-webkit-text-size-adjust:100%}
@@ -16,5 +14,40 @@ h1{font-size:1.2rem;font-weight:700;margin:0}
 h2{font-size:1.05rem;font-weight:700;margin:0 0 .6rem}
 h3{font-size:1rem;font-weight:700;margin:1.1rem 0 .5rem}
 p{margin:.25rem 0}
-.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
 .foot{color:var(--muted);font-size:.85rem;margin-top:20px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+header img{flex:none}
+header h1{min-width:0;color:var(--deep)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;padding:6px 2px;border-radius:14px;min-height:56px;font-size:.7rem;font-weight:500;cursor:pointer;color:var(--muted)}
+nav .grupo,nav .solo-compu{display:none}
+nav [data-v="inicio"]{order:1}nav [data-v="stock"]{order:2}nav [data-v="ventas"]{order:3}nav [data-v="panel"]{order:4}nav .mas{order:5}
+nav .extra{display:none}
+/* Vender: botón redondo que sobresale en el centro de la barra del celular. */
+nav [data-v="ventas"]{margin-top:-28px;font-weight:700;color:var(--deep)}
+nav [data-v="ventas"] svg{width:58px;height:58px;padding:14px;border-radius:50%;background:var(--btn);color:var(--btn-ink);border:4px solid var(--bg)}
+nav [data-v="ventas"][aria-current="page"]{background:transparent}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{background:var(--soft);color:var(--deep);font-weight:700}
+@media (min-width:860px){
+  /* Compu: todo más compacto y el menú pegado a la izquierda. */
+  html{font-size:15px}
+  .wrap{max-width:none;margin:0;display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:16px;padding:0 16px 24px 10px}
+  header{grid-column:1;grid-row:1;padding:12px 4px 10px;gap:8px}
+  header img{width:32px;height:32px}
+  header h1{font-size:1.05rem}
+  nav{grid-column:1;grid-row:2;position:sticky;top:16px;flex-direction:column;gap:4px;align-self:start;border:1px solid var(--line);border-radius:20px;padding:8px}
+  nav button{flex:none;flex-direction:row;gap:10px;padding:7px 10px;font-size:.95rem;min-height:38px;border-radius:10px}
+  nav svg{width:18px;height:18px}
+  nav [data-v]{order:0}
+  nav .grupo{display:block;padding:8px 10px 1px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  nav .extra{display:flex}
+  nav .mas,nav .solo-cel{display:none}
+  nav .solo-compu{display:inline}
+  nav [data-v="ventas"]{margin-top:0;font-weight:500;color:var(--muted)}
+  nav [data-v="ventas"] svg{width:18px;height:18px;padding:0;border:0;border-radius:0;background:none;color:inherit}
+  nav [data-v="ventas"][aria-current="page"]{background:var(--soft);color:var(--deep);font-weight:700}
+  main{grid-column:2;grid-row:1/span 3;padding-top:12px;min-width:0;width:100%;max-width:1500px}
+  .foot{grid-column:2;grid-row:4}
+}

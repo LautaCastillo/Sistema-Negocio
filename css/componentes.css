@@ -1,23 +1,21 @@
-header{padding:14px 0 10px}
-nav{display:flex;gap:4px;background:var(--surface);border-radius:30px;padding:4px;margin-bottom:10px}
-nav button{flex:1;border:0;background:transparent;padding:8px;border-radius:26px;min-height:48px;font-weight:500;cursor:pointer;color:var(--muted)}
-nav button[aria-current="page"]{background:var(--btn);color:var(--btn-ink)}
-.card,.tile,.result,details{background:var(--surface);border-radius:22px}
+.card,.tile,.result,details{background:var(--surface);border-radius:18px;border:1px solid var(--line)}
 .card{padding:16px;margin-bottom:10px}
 label,.lbl{display:block;font-weight:500;font-size:.9rem;margin:.8rem 0 .3rem}
 .hint{color:var(--muted);font-size:.86rem}
-input[type=text],select,textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--field);border-radius:14px;background:var(--surface)}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--field);border-radius:14px;background:var(--surface)}
 textarea{min-height:110px;font-size:.85rem}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .seg.chips{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
 .seg button,.opt{min-height:56px;padding:10px;border:3px solid transparent;border-radius:16px;background:var(--surface2);font-weight:500;cursor:pointer;text-align:center}
-.seg button[aria-pressed="true"],.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--lime);color:#111;font-weight:700}
+.seg button[aria-pressed="true"],.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--deep);font-weight:700}
 .inwrap{position:relative}
 .inwrap .suf{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .inwrap input{padding-right:42px}
 .btn{min-height:56px;padding:10px 22px;border-radius:30px;border:2px solid var(--btn);background:var(--btn);color:var(--btn-ink);font-weight:700;cursor:pointer}
 .btn.full{width:100%}
+form .btn,.card p+.btn{margin-top:12px}
+.btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--field)}
 .btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .btn.small{min-height:44px;padding:6px 16px}
@@ -42,3 +40,12 @@ details>div.body{padding:0 16px 16px}
 .note button{margin-top:6px}
 .ok{color:var(--good);font-weight:700}
 .bad{color:var(--bad);font-weight:700}
+@media (min-width:860px){
+  .card{padding:12px 14px;border-radius:14px}
+  label,.lbl{margin:.5rem 0 .2rem}
+  input[type=text],input[type=email],input[type=password],select{min-height:38px;padding:6px 10px;border-radius:10px}
+  .btn{min-height:38px;padding:6px 16px}
+  .btn.small{min-height:34px;padding:4px 12px}
+  .seg button,.opt{min-height:42px;padding:6px;border-radius:12px;border-width:2px}
+  th,td{padding:5px 8px;vertical-align:middle}
+}

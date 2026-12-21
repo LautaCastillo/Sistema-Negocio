@@ -1,6 +1,6 @@
 // Valores iniciales (de ejemplo): se cambian desde la pantalla Configuración.
 const DEFAULTS={
-  nombre:'Mi negocio',
+  nombre:'Kiosco Gloria',
   cond:'ns',
   rubros:[
     {n:'Comestibles',iva:21,g:25},{n:'Fiambrería',iva:21,g:25},{n:'Bebidas',iva:21,g:25},
