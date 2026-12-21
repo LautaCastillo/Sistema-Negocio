@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Precios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/calculadora.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="brandName">Mi negocio</h1>
+  </header>
+  <nav aria-label="Secciones">
+    <button type="button" data-act="tab" data-v="calc">Calcular</button>
+    <button type="button" data-act="tab" data-v="lista">Mi lista</button>
+    <button type="button" data-act="tab" data-v="config">Configuración</button>
+  </nav>
+  <main id="app"></main>
+  <p class="foot">Los valores iniciales son de referencia a noviembre de 2026 (IVA, Ingresos Brutos de Salta y comisiones de Mercado Pago). Confirmalos con tu contador y con tu cuenta de cobro antes de usar los precios.</p>
+</div>
+
+<script src="js/config/features.js"></script>
+<script src="js/config/valores.js"></script>
+<script src="js/core/calculo.js"></script>
+<script src="js/core/formato.js"></script>
+<script src="js/datos/almacenamiento.js"></script>
+<script src="js/ui/estado.js"></script>
+<script src="js/ui/calculadora.js"></script>
+<script src="js/ui/lista.js"></script>
+<script src="js/ui/configuracion.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

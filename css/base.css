@@ -1,0 +1,20 @@
+/* Estilo Bento: bloques redondeados, precio en panel negro con lima, ganancia en violeta. */
+:root{
+  --bg:#eceae4; --surface:#ffffff; --surface2:#f2f1ed; --ink:#111111; --muted:#55524c; --line:#e4e2dc; --field:#c9c6be;
+  --accent:#5b3df5; --hero:#111111; --lime:#d6ff3f; --btn:#111111; --btn-ink:#ffffff;
+  --good:#12794a; --warn:#8a5200; --warn-soft:#fff1c8; --bad:#b3261e;
+  --font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121210; --surface:#1f1f1c; --surface2:#2a2a26; --ink:#f5f4ef; --muted:#b4b1a8; --line:#34342f; --field:#55544d; --accent:#8d77ff; --hero:#000000; --btn:#f5f4ef; --btn-ink:#111111; --good:#5fd39a; --warn:#f0b34a; --warn-soft:#3a2d12; --bad:#ff8a80; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#121210; --surface:#1f1f1c; --surface2:#2a2a26; --ink:#f5f4ef; --muted:#b4b1a8; --line:#34342f; --field:#55544d; --accent:#8d77ff; --hero:#000000; --btn:#f5f4ef; --btn-ink:#111111; --good:#5fd39a; --warn:#f0b34a; --warn-soft:#3a2d12; --bad:#ff8a80; color-scheme:dark;}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font-size:1.2rem;font-weight:700;margin:0}
+h2{font-size:1.05rem;font-weight:700;margin:0 0 .6rem}
+h3{font-size:1rem;font-weight:700;margin:1.1rem 0 .5rem}
+p{margin:.25rem 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.foot{color:var(--muted);font-size:.85rem;margin-top:20px}

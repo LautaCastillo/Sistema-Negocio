@@ -1,0 +1,28 @@
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.hero{background:var(--hero);color:#fff;border-radius:26px;padding:18px 22px;margin-bottom:10px;min-height:150px}
+.hero .k{color:#c4c4c4;font-size:.9rem}
+.price{font-size:clamp(3rem,19vw,4.9rem);font-weight:700;line-height:1.05;letter-spacing:-.05em;color:var(--lime);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hero .hint{color:#c4c4c4}
+.hero.neg .price{color:#ff8a80}
+.hero.err .price{font-size:2rem;color:#f0b34a}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;margin-bottom:10px}
+.tile{padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tile label{margin:0}
+.tile.big input{border:0;border-bottom:2px solid var(--field);border-radius:0;padding:0;background:transparent;font-size:2rem;font-weight:700;min-height:54px;width:100%}
+.tile.gan{background:#5b3df5;color:#fff;padding:14px 8px}
+.tile.gan label{padding-left:6px}
+.tile.gan input[type=text]:focus-visible{outline:2px solid #fff;outline-offset:0}
+.step{display:flex;align-items:center;justify-content:space-between;gap:0}
+.step button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#fff;color:#111;font-size:1.5rem;cursor:pointer}
+.step .g{display:flex;align-items:center;justify-content:center;min-width:0;font-weight:700;font-size:1.25rem}
+.step input[type=text]{width:2.2em;flex:none;min-width:0;border:0;background:transparent;color:#fff;text-align:right;font-weight:700;padding:0}
+.medios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.opt small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+.savebar{position:sticky;bottom:10px;z-index:2;margin-bottom:10px}
+.result{padding:16px;margin-bottom:10px}
+.result h3:first-child{margin-top:0}
+tr.sel td{font-weight:700;background:var(--lime);color:#111}
+tr.sel td .hint{color:#333}
+@media (min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.price{font-size:5rem}}
+@media (prefers-reduced-motion:no-preference){.btn,.seg button,.opt{transition:background .15s,border-color .15s}}
