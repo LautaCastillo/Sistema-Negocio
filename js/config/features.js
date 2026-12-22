@@ -4,10 +4,10 @@ const FEATURES={
   ventasDiarias:true,
   inventario:true,
   dashboard:true,
-  codigoBarras:false, // el campo "código" ya se guarda; falta el lector con la cámara
+  codigoBarras:true, // cámara (Chrome en Android, por https) o lector USB
   catalogo:false,
-  clientesFiado:false,
-  proveedores:false,
+  clientesFiado:true,
+  proveedores:true,
   finanzas:false,
   usuarios:false
 };

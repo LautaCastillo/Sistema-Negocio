@@ -1,6 +1,6 @@
 # Tablero Kanban: Sistema de negocio
 
-Actualizado: 21/12/2026
+Actualizado: 22/12/2026
 
 ## Reglas
 
@@ -14,9 +14,18 @@ Actualizado: 21/12/2026
 
 ## Probando
 
+- [ ] Actualizar precios en bloque (categoría, marca o proveedor, con redondeo)
+- [ ] Historial de cierres y arqueos
+- [ ] Fiado: clientes, deudas y cobros
+- [ ] Pedido a proveedores por WhatsApp y aviso de vencimientos
+- [ ] Pantalla de venta nueva (lista única, categorías con color, barra de total)
+- [ ] Ventas sin conexión (cola en el dispositivo)
+- [ ] App instalable (PWA): solo funciona publicada con https
+- [ ] Lector de código de barras con la cámara (Chrome en Android, con https)
+- [ ] Cierre automático del turno olvidado a las 00:00 (sin arqueo)
+- [ ] Registrar salida de caja (solo dueño)
+- [ ] Cerrar turno y arqueo por medio de pago (solo con conexión)
 - [ ] Categorías de productos y venta por gramos (fiambres, pan)
-- [ ] Vista compacta en compu y paneles de alta, precio y carga
-- [ ] Marca por producto
 - [ ] Vista compacta en compu y paneles de alta, precio y carga
 - [ ] Marca por producto
 - [ ] Datos de prueba cargados (borrar antes de usar en serio: sql/borrar_datos_prueba.sql)
@@ -32,13 +41,10 @@ Actualizado: 21/12/2026
 ## Pendiente
 
 - [ ] Alta de empleados en Supabase
-- [ ] Registrar salida de caja
-- [ ] Cerrar turno y arqueo por medio de pago (solo con conexión)
-- [ ] Cola local de ventas sin conexión (id UUID generado en el celular)
-- [ ] Convertir la app en PWA
 - [ ] Dimensionar UPS para la antena y el router
-- [ ] Lector de código de barras con la cámara (desactivado)
 - [ ] Vincular la calculadora con el precio de cada producto
+- [ ] Publicar la app con https (GitHub Pages o Netlify)
+- [ ] Catálogo público con pedidos por WhatsApp (a confirmar)
 
 ## Hecho
 

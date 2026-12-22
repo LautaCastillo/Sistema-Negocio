@@ -13,3 +13,8 @@ function loadLista(){try{const l=JSON.parse(sget(LKEY)||'[]');return Array.isArr
 let cfg=loadCfg(), lista=loadLista();
 const saveCfg=()=>sset(KEY,JSON.stringify(cfg));
 const saveLista=()=>sset(LKEY,JSON.stringify(lista));
+// Copia de lo último que se cargó, para vender sin conexión, y ventas pendientes de subir.
+function leerCopia(clave){try{return JSON.parse(sget('kg_'+clave)||'null')}catch(e){return null}}
+function guardarCopia(clave,valor){sset('kg_'+clave,JSON.stringify(valor))}
+const leerCola=()=>leerCopia('cola')||[];
+const guardarCola=c=>guardarCopia('cola',c);

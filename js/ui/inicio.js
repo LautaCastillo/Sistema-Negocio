@@ -4,8 +4,8 @@ const inicio={productos:[]};
 PANTALLAS.inicio={
   async cargar(){
     const turno=await nube.turnoAbierto();
-    const [productos,medios,ventas]=await Promise.all([nube.productos(),turno?nube.mediosPago():[],turno?nube.ventasTurno(turno.id):[]]);
-    return {turno,productos,medios,ventas};
+    const [productos,medios,ventas,salidas,cobros]=await Promise.all([nube.productos(),turno?nube.mediosPago():[],turno?nube.ventasTurno(turno.id):[],turno?nube.salidasTurno(turno.id):[],turno?nube.cobrosTurno(turno.id):[]]);
+    return {turno,productos,medios,ventas,salidas,cobros};
   },
   pintar(d){
     const u=usuarioActual, dueno=u.rol==='dueno', r=resumenInicio(d);
@@ -19,8 +19,11 @@ PANTALLAS.inicio={
       const a=new Date(d.turno.abierto_en), hoy=a.toDateString()===new Date().toDateString();
       desde=(hoy?'Desde las ':'Desde el '+a.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+' a las ')+a.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
     }
+    const vencen=porVencer(inicio.productos,hoyISO());
     const pendientes=r.bajos.slice(0,5).map(p=>fila(esc(nombreDe(p)),Number(p.stock)<=0?'Sin stock':(Number(p.stock)===1?'Queda ':'Quedan ')+cant(p.stock,p.unidad),dueno?boton('iCargar','Cargar',p.id):''));
     if(r.bajos.length>5) pendientes.push(fila(`${r.bajos.length-5} productos más`,'Con stock bajo',boton('iStock','Ver')));
+    pendientes.push(...vencen.slice(0,5).map(p=>fila(esc(nombreDe(p)),p.dias<0?'Venció hace '+-p.dias+' días':p.dias===0?'Vence hoy':'Vence en '+p.dias+' días',dueno?boton('iEditar','Ver',p.id):'')));
+    if(dueno&&r.bajos.length) pendientes.push(fila('Pedido a proveedores','Lista de lo que falta',boton('iPedido','Armar')));
     pendientes.push(d.turno?fila('Turno abierto',desde,boton('iVentas','Ver')):fila('No hay turno abierto','Abrilo para poder vender',boton('iVentas','Abrir')));
     $('#app').innerHTML=`<div class="inicio">
       ${FEATURES.ventasDiarias?`<div class="arriba">
@@ -57,5 +60,7 @@ document.addEventListener('click',e=>{
   else if(a==='iStock') irAStock();
   else if(a==='iNuevo') irAStock('producto');
   else if(a==='iCargar') irAStock('mover',b.dataset.v);
+  else if(a==='iEditar') irAStock('producto',b.dataset.v);
+  else if(a==='iPedido') irAStock('pedido');
   else if(a==='iVender'){sumarAlCarrito(inicio.productos.find(p=>p.id===b.dataset.v));show('ventas')}
 });

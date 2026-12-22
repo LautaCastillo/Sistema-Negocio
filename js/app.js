@@ -2,7 +2,7 @@
 function show(t){
   ui.tab=t; ui.confirm=null;
   document.querySelectorAll('nav button').forEach(x=>{
-    const activo=x.dataset.v===t||(x.dataset.v==='mas'&&['calc','lista','config'].includes(t));
+    const activo=x.dataset.v===t||(x.dataset.v==='mas'&&['cierres','fiado','calc','lista','config'].includes(t));
     if(activo)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
   });
   $('.foot').hidden=!!PANTALLAS[t]||t==='mas';

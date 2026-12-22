@@ -3,9 +3,9 @@
 .saludo h2{font-size:1.5rem;color:var(--deep);margin:0}
 .saludo{margin-bottom:12px}
 .indicadores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.kpi{display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.kpi{border-top:4px solid var(--accent)!important;display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
 .kpi span,.kpi small{font-size:.72rem;color:var(--muted);line-height:1.25}
-.kpi b{font-size:clamp(1rem,5vw,1.5rem);color:var(--deep);font-variant-numeric:tabular-nums}
+.kpi b{font-size:clamp(1.1rem,5.5vw,1.9rem);color:var(--deep);font-variant-numeric:tabular-nums}
 .kpi.aviso{background:var(--warn-soft);border-color:#e3bd78}
 .atender{padding-bottom:6px}
 .atender ul{list-style:none;margin:0;padding:0}

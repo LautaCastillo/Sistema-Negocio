@@ -2,6 +2,10 @@
 
 Abrí `index.html` con doble clic. No necesita servidor ni instalación.
 
+Instalarla en el celular (`manifest.webmanifest`, `sw.js`) y usar la cámara como lector requiere publicarla con https. Al agregar un archivo nuevo, sumalo a la lista de `sw.js`.
+
+La base se arma ejecutando los archivos de `sql/` en orden numérico.
+
 ## Carpetas
 
 - `css/`: estilos (base, componentes, calculadora, ventas, inicio)

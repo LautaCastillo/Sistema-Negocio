@@ -13,3 +13,7 @@ test('sin turno no hay importes',()=>{
   const r=resumenInicio({turno:null,productos});
   assert.deepStrictEqual([r.vendido,r.cantidad,r.enCaja,r.bajos.length],[null,0,null,2]);
 });
+test('las salidas de caja se descuentan del efectivo',()=>{
+  const r=resumenInicio({turno:{fondo_inicial:10000},medios,salidas:[{importe:2500}],ventas:[{pago:[{medio_id:1,importe:3000}]}]});
+  assert.strictEqual(r.enCaja,10500);
+});
